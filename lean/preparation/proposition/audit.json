@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The sequence includes its constant and linear entries at indices zero and one. The supplied OEIS data and formal identity give one at both positions.",
+      "clause": "integer-ordinary-coefficients",
+      "conclusion": "The eventual Odd predicate is applied to that same integer coefficient, so the cast used for series arithmetic preserves the object of the conjecture.",
+      "definitions": "PowerSeries.mk assigns the rational image of a(m) directly to the coefficient of x to degree m, as required by the ordinary generating series in FORMULA.",
+      "dependencies": "The coefficient constructor and rational type are supplied by the formal power series import. The explicit integer to rational cast is injective.",
+      "hypotheses": "The following implication restricts the universally quantified candidate sequences to those satisfying the defining formal identity.",
+      "nonvacuity": "The fixed integer sequence a 3 is a witness by the reverse direction of source_iff with the coefficient function given by its rational casts.",
+      "quantifiers": "The outer binder ranges over functions from every natural degree to the integers, including degree zero as specified by the OEIS offset.",
+      "scope_and_credit": "This is the coefficient sequence in Hanna’s OEIS A397348 NAME and FORMULA, with the parameter-three weight fixed by that entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero has coefficient zero and degree one has coefficient one. For degrees at least two, the rational denominator 3m² is nonzero.",
+      "clause": "parameter-three-exponent",
+      "conclusion": "Together the branches encode x plus the sum of the parameter-three weighted coefficients from degree two onward.",
+      "definitions": "The final branch multiplies the coefficient by the rational factor with numerator 3m²−1 and denominator 3m². Commutativity identifies its multiplication and division order with the displayed weight.",
+      "dependencies": "PowerSeries.mk constructs the exponent over the rationals. Its coefficient expression agrees definitionally with the pinned exponent specialized at q=3.",
+      "hypotheses": "The exponent receives the same rational coefficient function used on the left side of the identity, preserving the self-reference in the NAME field.",
+      "nonvacuity": "The fixed source_iff for q=3 certifies the identity for the canonical integer coefficients with exactly these three exponent branches.",
+      "quantifiers": "The Lean coefficient function is defined at every natural degree. The final branch is reached exactly at degrees at least two.",
+      "scope_and_credit": "The weight is the literal one in the A397348 NAME. The pinned TrureTuring exponent is the bridge for the later formal solution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Higher powers of the zero-constant input start at degree two or later. The constant and linear coefficients therefore come from the zeroth and first powers respectively.",
+      "clause": "formal-equation-and-initial-terms",
+      "conclusion": "The constant term of the formal exponential is one, and the linear term equals that of its input, namely one. Thus the equality forces a(0)=a(1)=1.",
+      "definitions": "The expression (exp ℚ).subst composes the rational formal exponential with the helper series. The helper has zero constant term, which enables formal substitution.",
+      "dependencies": "Mathlib provides exp and subst. The zero-constant and unit-linear coefficients follow directly from the frozen helper definition.",
+      "hypotheses": "The defining equality is the sole premise on the sequence. The initial coefficient values stated in the manuscript follow from that premise.",
+      "nonvacuity": "The nonzero parameter 3 satisfies the premise of source_iff, whose reverse implication supplies the required series equality for a 3.",
+      "quantifiers": "The single series equality in the antecedent holds coefficientwise in every natural degree for the candidate integer sequence.",
+      "scope_and_credit": "The formal identity is Hanna’s NAME equation and the initial values agree with his FORMULA (7). They set up the separate first-comment parity assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the witness is k=0, so 1=2^0. At index one the witness is k=1, so 2=2^1. Both coefficients are one.",
+      "clause": "parity-iff-power-of-two",
+      "conclusion": "Lean’s biconditional states both that any odd coefficient gives a power of two and that every index one less than a power of two gives an odd coefficient.",
+      "definitions": "Odd is applied in the integers to a(n). The right side is equality of natural numbers between n+1 and the ordinary power 2^k.",
+      "dependencies": "The proof transports coefficients via source_iff at q=3 and injectivity of the cast, then applies the full integer parity equivalence parity_q3.",
+      "hypotheses": "The conclusion is under the defining generating equation. It imposes neither positivity of n nor an additional condition on the coefficient.",
+      "nonvacuity": "A canonical integer solution exists by source_iff, and the original sequence’s first coefficient supplies an actual odd case at index zero.",
+      "quantifiers": "For each natural index n the existential exponent k ranges over the natural numbers, matching the nonnegative integer exponent in the statement.",
+      "scope_and_credit": "The biconditional is Paul D. Hanna’s first COMMENTS conjecture. TrureTuring’s later proof covers all n. The factorial-limit comment is independent.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "548f3f4501597c505e1da844c04301ef16d4c7d00f29b861e79eae7a278f322f",
+  "repository": "lean4human/L4H-20261210-121739-430F-hanna-a397348-square-weight-parity",
+  "reviewer_operation": "site-review-3uiC9H1u2wRtw7Q3PyZUtzZQPNSLomRnSxiwmYkyxQQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The checked OEIS snapshot supplies the parameter-three ordinary generating equation in NAME, the starting index in OFFSET, the ordinary coefficient convention and initial values in FORMULA, and the full two-way parity conjecture in the first COMMENTS item. The four anchors account for the integer coefficients, rational formal exponent, premise with its forced boundary values, and both directions for every nonnegative index with a nonnegative exponent. The second comment asks an independent asymptotic question, so it has a separate scope. The pinned source_iff identifies an actual integer solution, confirming that the formal implication has the intended scope.",
+  "source_digest": "747e6be5cda2e1532803542221e55812d207830921d97d1b6e4a89055c79196e",
+  "target_id": "proposition"
+}
