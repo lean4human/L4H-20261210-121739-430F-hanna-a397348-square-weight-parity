@@ -24,6 +24,30 @@
           "value": "这个猜想确定了隐式定义的生成级数中每个系数的奇偶性。奇数系数恰出现在比 2 的各次幂小 1 的下标处。"
         }
       },
+      "review": {
+        "boundary_cases": "The degree-zero and degree-one branches fix the exponent coefficients to zero and one. The series has a(0)=a(1)=1, and indices zero and one have power witnesses zero and one respectively.",
+        "correspondence": {
+          "conclusion": "For every natural n, the integer a(n) is odd exactly when there exists a natural k such that n+1 equals 2 to the power k.",
+          "correspondence": "PowerSeries.mk installs the coefficients in each degree and exp.subst composes with the zero-constant exponent. The integer predicate Odd and the natural-number existential implement the two sides of the source equivalence.",
+          "definitions": "The ordinary series has coefficient a(m) at degree m. The exponent has constant coefficient zero, linear coefficient one and degree-m coefficient ((3m²−1)/(3m²))a(m) for m at least two.",
+          "hypotheses": "Take an integer-valued sequence indexed by the natural numbers and assume its rational coefficient series equals the formal exponential of the specified exponent. The first two coefficients follow from this identity.",
+          "reviewer": "site-review-3uiC9H1u2wRtw7Q3PyZUtzZQPNSLomRnSxiwmYkyxQQ",
+          "scope": "The target is the first comment for the parameter-three sequence A397348. The normalized factorial limit in the following comment is an independent question.",
+          "source_statement": "OEIS A397348, NAME and first COMMENTS item, together with OFFSET and the ordinary generating series in FORMULA. The first comment asserts that a(n) is odd iff n+1 is a power of 2."
+        },
+        "dependencies": "Target uses Mathlib.Algebra.Ring.Parity and Mathlib.RingTheory.PowerSeries.Exp. The separate solution specializes the pinned TrureTuring source_iff and then invokes parity_q3 after reflecting equality back to integers.",
+        "domains": "The candidate coefficients are integers, formal series arithmetic is over the rational numbers and the outer index and the inner exponent range over the natural numbers.",
+        "evidence": {
+          "audit_sha256": "06a23f9eed7fd9e9d4df42c82a2c9fee632c524e3308acdf16d49026dd62d6df",
+          "owner_pull_request": 1,
+          "proposal_sha256": "548f3f4501597c505e1da844c04301ef16d4c7d00f29b861e79eae7a278f322f"
+        },
+        "nonvacuity": "At q=3 the reverse direction of the fixed source_iff yields an actual integer sequence satisfying the formal equation. Its forward direction identifies every candidate with that sequence coefficient by coefficient.",
+        "preparer": "site-publication-68e3fd57cf421c3279908327134b27a65d101994",
+        "reviewer": "site-review-3uiC9H1u2wRtw7Q3PyZUtzZQPNSLomRnSxiwmYkyxQQ",
+        "source_sha256": "747e6be5cda2e1532803542221e55812d207830921d97d1b6e4a89055c79196e",
+        "target_digest": "a467b3ad7aa75f0c934ad68921b47bdd6fb8680c9ac581a2f653e80817e26806"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "68e3fd57cf421c3279908327134b27a65d101994",
         "sha256": "747e6be5cda2e1532803542221e55812d207830921d97d1b6e4a89055c79196e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a467b3ad7aa75f0c934ad68921b47bdd6fb8680c9ac581a2f653e80817e26806"
     }
   }
