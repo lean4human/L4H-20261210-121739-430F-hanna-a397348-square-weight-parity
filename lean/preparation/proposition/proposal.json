@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a(n)$ be the integer sequence OEIS A397348, defined by the ordinary formal generating equation\n\n$$\nA(x)=\\sum_{m\\ge 0}a(m)x^m=\\exp\\!\\left(x+\\sum_{m\\ge 2}\\frac{3m^2-1}{3m^2}\\,a(m)x^m\\right).\n$$",
+      "id": "integer-ordinary-coefficients",
+      "lean_fragment": "  ∀ a : ℕ → ℤ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA(x)=\\sum_{m\\ge 0}a(m)x^m=\\exp\\!\\left(x+\\sum_{m\\ge 2}\\frac{3m^2-1}{3m^2}\\,a(m)x^m\\right).\n$$",
+      "id": "parameter-three-exponent",
+      "lean_fragment": "noncomputable def a397348Exponent (f : ℕ → ℚ) : PowerSeries ℚ :=\n  mk (fun n => if n = 0 then 0 else if n = 1 then 1 else\n    (((3 : ℤ) : ℚ) * (n : ℚ) ^ 2 - 1) * f n / (((3 : ℤ) : ℚ) * (n : ℚ) ^ 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The equation is in $\\mathbb Q[[x]]$, with the integer coefficients viewed as rationals. The exponential is formal, and its input has zero constant term. The equation forces $a(0)=a(1)=1$. Both the index $n$ and the exponent $k$ can be zero.",
+      "id": "formal-equation-and-initial-terms",
+      "lean_fragment": "    mk (fun n => (a n : ℚ)) = (exp ℚ).subst (a397348Exponent (fun n => (a n : ℚ))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Paul D. Hanna conjectured that for every nonnegative integer $n$, the coefficient $a(n)$ is odd if and only if\n\n$$\n\\exists\\,k\\in\\mathbb Z_{\\ge 0},\\quad n+1=2^k.\n$$",
+      "id": "parity-iff-power-of-two",
+      "lean_fragment": "    ∀ n : ℕ, Odd (a n) ↔ ∃ k : ℕ, n + 1 = 2 ^ k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-68e3fd57cf421c3279908327134b27a65d101994",
+  "reading": {
+    "en": {
+      "contribution": "The target translates the defining equation coefficient by coefficient over the rationals and states both directions of the parity equivalence for all natural indices.",
+      "credit": "Paul D. Hanna proposed the conjecture in OEIS A397348. TrureTuring supplies the later formal solution via source_iff and parity_q3 at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "The defining exponential equation couples the coefficients of a single ordinary series. Hanna asks for an exact description of the odd coefficients at every degree.",
+      "statement": "Let $a(n)$ be the integer sequence OEIS A397348, defined by the ordinary formal generating equation\n\n$$\nA(x)=\\sum_{m\\ge 0}a(m)x^m=\\exp\\!\\left(x+\\sum_{m\\ge 2}\\frac{3m^2-1}{3m^2}\\,a(m)x^m\\right).\n$$\n\nPaul D. Hanna conjectured that for every nonnegative integer $n$, the coefficient $a(n)$ is odd if and only if\n\n$$\n\\exists\\,k\\in\\mathbb Z_{\\ge 0},\\quad n+1=2^k.\n$$",
+      "title": "Hanna’s parity conjecture for OEIS A397348"
+    },
+    "zh": {
+      "contribution": "Lean 目标以有理系数形式幂级数表达定义方程，并在所有自然数下标上陈述整数系数为奇数与下标加一是二的幂的充要关系。",
+      "credit": "Paul D. Hanna 在 OEIS A397348 提出奇偶性猜想。TrureTuring 在固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 中用 source_iff 和 parity_q3 给出后续形式化解答。",
+      "motivation": "普通生成级数的定义方程在形式指数的两侧同时涉及该数列的系数。Hanna 提问能否精确刻画所有奇数系数的下标。",
+      "statement": "设 $a(n)$ 为 OEIS A397348 的整数数列，由下列普通形式生成函数方程定义。\n\n$$\nA(x)=\\sum_{m\\ge 0}a(m)x^m=\\exp\\!\\left(x+\\sum_{m\\ge 2}\\frac{3m^2-1}{3m^2}\\,a(m)x^m\\right).\n$$\n\nPaul D. Hanna 猜想，对每个非负整数 $n$，系数 $a(n)$ 为奇数当且仅当\n\n$$\n\\exists\\,k\\in\\mathbb Z_{\\ge 0},\\quad n+1=2^k.\n$$",
+      "title": "Hanna 的 OEIS A397348 奇偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-121739-430F-hanna-a397348-square-weight-parity",
+  "review_scope": {
+    "boundary_cases": "The degree-zero and degree-one branches fix the exponent coefficients to zero and one. The series has a(0)=a(1)=1, and indices zero and one have power witnesses zero and one respectively.",
+    "correspondence": {
+      "conclusion": "For every natural n, the integer a(n) is odd exactly when there exists a natural k such that n+1 equals 2 to the power k.",
+      "correspondence": "PowerSeries.mk installs the coefficients in each degree and exp.subst composes with the zero-constant exponent. The integer predicate Odd and the natural-number existential implement the two sides of the source equivalence.",
+      "definitions": "The ordinary series has coefficient a(m) at degree m. The exponent has constant coefficient zero, linear coefficient one and degree-m coefficient ((3m²−1)/(3m²))a(m) for m at least two.",
+      "hypotheses": "Take an integer-valued sequence indexed by the natural numbers and assume its rational coefficient series equals the formal exponential of the specified exponent. The first two coefficients follow from this identity.",
+      "reviewer": "site-review-3uiC9H1u2wRtw7Q3PyZUtzZQPNSLomRnSxiwmYkyxQQ",
+      "scope": "The target is the first comment for the parameter-three sequence A397348. The normalized factorial limit in the following comment is an independent question.",
+      "source_statement": "OEIS A397348, NAME and first COMMENTS item, together with OFFSET and the ordinary generating series in FORMULA. The first comment asserts that a(n) is odd iff n+1 is a power of 2."
+    },
+    "dependencies": "Target uses Mathlib.Algebra.Ring.Parity and Mathlib.RingTheory.PowerSeries.Exp. The separate solution specializes the pinned TrureTuring source_iff and then invokes parity_q3 after reflecting equality back to integers.",
+    "domains": "The candidate coefficients are integers, formal series arithmetic is over the rational numbers and the outer index and the inner exponent range over the natural numbers.",
+    "nonvacuity": "At q=3 the reverse direction of the fixed source_iff yields an actual integer sequence satisfying the formal equation. Its forward direction identifies every candidate with that sequence coefficient by coefficient.",
+    "preparer": "site-publication-68e3fd57cf421c3279908327134b27a65d101994",
+    "reviewer": "site-review-3uiC9H1u2wRtw7Q3PyZUtzZQPNSLomRnSxiwmYkyxQQ",
+    "source_sha256": "747e6be5cda2e1532803542221e55812d207830921d97d1b6e4a89055c79196e",
+    "target_digest": "a467b3ad7aa75f0c934ad68921b47bdd6fb8680c9ac581a2f653e80817e26806"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A397348, first COMMENTS item, “Conjecture: a(n) is odd iff n+1 is a power of 2.” The defining equation is in NAME, and its indexing is in OFFSET (0,3).",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the parity conjecture in OEIS A397348. TrureTuring provides the complete formal proof at commit 1161e97e2525bf5f234321685d4420c8c52f30a4, using source_iff to identify the coefficients in the OEIS equation and parity_q3 for the parity equivalence.",
+    "revision": "68e3fd57cf421c3279908327134b27a65d101994",
+    "sha256": "747e6be5cda2e1532803542221e55812d207830921d97d1b6e4a89055c79196e"
+  },
+  "source_digest": "747e6be5cda2e1532803542221e55812d207830921d97d1b6e4a89055c79196e",
+  "sources": {
+    "README.md": {
+      "sha256": "747e6be5cda2e1532803542221e55812d207830921d97d1b6e4a89055c79196e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Ring.Parity\nimport Mathlib.RingTheory.PowerSeries.Exp\n\nopen PowerSeries\n\n/-- The exponent in the defining equation of OEIS A397348. -/\nnoncomputable def a397348Exponent (f : ℕ → ℚ) : PowerSeries ℚ :=\n  mk (fun n => if n = 0 then 0 else if n = 1 then 1 else\n    (((3 : ℤ) : ℚ) * (n : ℚ) ^ 2 - 1) * f n / (((3 : ℤ) : ℚ) * (n : ℚ) ^ 2))\n\n/-- The first conjecture in the comments of OEIS A397348. -/\ndef wishpool_target_prop : Prop :=\n  ∀ a : ℕ → ℤ,\n    mk (fun n => (a n : ℚ)) = (exp ℚ).subst (a397348Exponent (fun n => (a n : ℚ))) →\n    ∀ n : ℕ, Odd (a n) ↔ ∃ k : ℕ, n + 1 = 2 ^ k\n",
+    "state": "preparing",
+    "target_digest": "a467b3ad7aa75f0c934ad68921b47bdd6fb8680c9ac581a2f653e80817e26806"
+  },
+  "target_id": "proposition"
+}
